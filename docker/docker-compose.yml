@@ -1,0 +1,42 @@
+services:
+  model-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.model
+    volumes:
+      - ../model/artifacts:/models:ro
+    environment:
+      - MODEL_PATH = /models/model.joblib
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512m
+  
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      -MODEL_URL=http://model-service:8001
+    ports:
+      - "8000:8000"
+    depends_on:
+      - model_service
+    deploy:
+      resource:
+        limits:
+          cpus: "0.5"
+          memory: 256m
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    environment:
+      -MODEL_URL=http://backend:8001
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+      
