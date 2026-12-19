@@ -12,8 +12,9 @@ st.caption("Model ini memprediksi tingkat burnout dari data survei. Hasilnya ind
 f = st.file_uploader("Unggah CSV data mahasiswa", type="csv")
 
 if f and st.button("Analisis"):
-    r = requests.post(f"{BACKEND_URL}/analisis",
-                      files={"file": (f.name, f.getvalue(), "text/csv")}, timeout=60)
+    with st.spinner("Menganalisis data..."):
+        r = requests.post(f"{BACKEND_URL}/analisis",
+                          files={"file": (f.name, f.getvalue(), "text/csv")}, timeout=60)
     if r.status_code == 200:
         data = r.json()
         st.metric("Jumlah mahasiswa", data["jumlah"])

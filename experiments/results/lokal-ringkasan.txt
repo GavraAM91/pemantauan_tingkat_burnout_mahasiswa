@@ -1,0 +1,22 @@
+Ringkasan load test lokal
+Run 1 mulai  : 2026-12-19 17:07:07
+Run 1 selesai: 2026-12-19 17:09:12
+   ✗ http_req_duration..............: avg=2.72s    min=525.96ms med=2.83s    p(95)=4.2s     p(99)=6.43s    max=7.01s   
+   ✓ http_req_failed................: 0.00%   ✓ 0        ✗ 883 
+     http_reqs......................: 883     7.321297/s
+time="2026-12-19T17:09:12+07:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+
+Run 2 mulai  : 2026-12-19 17:10:12
+Run 2 selesai: 2026-12-19 17:12:15
+   ✗ http_req_duration..............: avg=2.64s    min=716.13ms med=2.87s    p(95)=3.9s     p(99)=4.26s    max=4.51s  
+   ✓ http_req_failed................: 0.00%   ✓ 0        ✗ 912 
+     http_reqs......................: 912     7.555159/s
+time="2026-12-19T17:12:15+07:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+
+Run 3 mulai  : 2026-12-19 17:13:15
+Run 3 selesai: 2026-12-19 17:15:19
+   ✗ http_req_duration..............: avg=2.63s    min=727.37ms med=2.82s    p(95)=3.85s    p(99)=4.13s  max=4.48s  
+   ✓ http_req_failed................: 0.00%   ✓ 0        ✗ 916 
+     http_reqs......................: 916     7.552578/s
+time="2026-12-19T17:15:19+07:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+

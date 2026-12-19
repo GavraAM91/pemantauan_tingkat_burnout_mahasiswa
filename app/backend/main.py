@@ -4,6 +4,7 @@ import os
 import httpx
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
+from prometheus_fastapi_instrumentator import Instrumentator
 
 MODEL_URL = os.getenv("MODEL_URL", "http://model-service:8001")
 MAX_ROWS = int(os.getenv("MAX_ROWS", "5000"))
@@ -17,6 +18,7 @@ REQUIRED = [
 ]
 
 app = FastAPI(title="Backend Burnout")
+Instrumentator().instrument(app).expose(app)
 
 
 @app.get("/healthz")

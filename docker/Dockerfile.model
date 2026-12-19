@@ -8,7 +8,7 @@ RUN useradd --create-home appuser
 WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY model/service/ .
-# Artefak harus ada sebelum build: jalankan `make -C mlops train` dulu
+# Artefak model harus ada sebelum build: jalankan `make -C mlops train` dulu
 COPY model/artifacts/model.joblib /models/model.joblib
 USER appuser
 EXPOSE 8001

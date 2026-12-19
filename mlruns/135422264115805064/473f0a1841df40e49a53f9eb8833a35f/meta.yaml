@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/135422264115805064/473f0a1841df40e49a53f9eb8833a35f/artifacts
+end_time: 1797678267804
+entry_point_name: ''
+experiment_id: '135422264115805064'
+lifecycle_stage: active
+run_id: 473f0a1841df40e49a53f9eb8833a35f
+run_name: hgb_v1
+run_uuid: 473f0a1841df40e49a53f9eb8833a35f
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797678265648
+status: 3
+tags: []
+user_id: theo
