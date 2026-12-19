@@ -1,0 +1,19 @@
+Model GB acc=0.3334 macro_f1=0.3140
+Baseline mayoritas (Low) acc=0.3351
+Baseline acak acc=0.3327
+
+Classification report:
+              precision    recall  f1-score   support
+
+         Low       0.34      0.54      0.42     10053
+      Medium       0.33      0.30      0.31      9994
+        High       0.33      0.16      0.21      9953
+
+    accuracy                           0.33     30000
+   macro avg       0.33      0.33      0.31     30000
+weighted avg       0.33      0.33      0.31     30000
+
+Confusion matrix (baris=aktual, kolom=prediksi, urutan Low/Medium/High):
+[[5450 2961 1642]
+ [5409 2987 1598]
+ [5326 3061 1566]]

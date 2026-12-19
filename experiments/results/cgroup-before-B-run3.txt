@@ -1,0 +1,18 @@
+== 2026-12-10T16:46:35+07:00 docker-model-service-1
+-- cpu.stat
+usage_usec 3986651
+user_usec 3087883
+system_usec 898768
+nice_usec 0
+nr_periods 128
+nr_throttled 76
+throttled_usec 7436164
+nr_bursts 0
+burst_usec 0
+-- memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0

@@ -1,0 +1,60 @@
+services:
+  model-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.model
+    environment:
+      - MODEL_PATH=/models/model.joblib
+    deploy:
+      resources:
+        limits:
+          cpus: "${MODEL_CPUS:-1}"
+          memory: ${MODEL_MEM:-512m}
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      - MODEL_URL=http://model-service:8001
+    ports:
+      - "8000:8000"
+    depends_on:
+      - model-service
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256m
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    environment:
+      - BACKEND_URL=http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+  prometheus:
+    image: prom/prometheus:v2.51.2
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+      - model-service
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:?isi GRAFANA_PASSWORD di docker/.env}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus

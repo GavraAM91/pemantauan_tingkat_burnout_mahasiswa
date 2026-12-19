@@ -1,0 +1,10 @@
+model/data/
+model/artifacts/
+mlruns/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+docker/.env
